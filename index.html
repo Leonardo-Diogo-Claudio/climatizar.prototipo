@@ -262,8 +262,8 @@ footer p{color:#b7d6dd;margin-top:22px}
 // EDITE AQUI para cada cliente
 const CONFIG = {
   nome: "Sua Empresa de Climatização",
-  cidade: "Ribeirão Preto",
-  whatsapp: "5516993499276"
+  cidade: "sua cidade",
+  whatsapp: ""  // sem número: o visitante escolhe o contato no WhatsApp. Preencha só no site do cliente
 };
 
 const SINTOMAS = [
@@ -280,7 +280,7 @@ const todos = (s, f) => document.querySelectorAll(s).forEach(f);
 
 todos("[data-nome]", e => e.textContent = CONFIG.nome);
 todos("[data-cidade]", e => e.textContent = CONFIG.cidade);
-todos("[data-fone]", e => e.textContent = CONFIG.whatsapp.replace(/^55(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3"));
+todos("[data-fone]", e => e.textContent = !CONFIG.whatsapp ? "" : CONFIG.whatsapp.replace(/^55(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3"));
 todos("[data-zap]", a => { a.href = link("Olá! Vi o site e quero um orçamento de ar-condicionado."); a.target = "_blank"; a.rel = "noopener"; });
 
 // Liga e desliga o ar da abertura
@@ -414,4 +414,3 @@ const barra = () => $("progresso").style.transform = `scaleX(${scrollY / Math.ma
 addEventListener("scroll", barra, {passive: true}); barra();
 </script>
 </body>
-</html>
